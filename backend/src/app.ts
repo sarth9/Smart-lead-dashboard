@@ -14,14 +14,38 @@ import { sendSuccessResponse } from "./utils/apiResponse";
 
 export const app = express();
 
+/**
+ * CORS configuration
+ *
+ * This supports:
+ * - Local Vite frontend: http://localhost:5173
+ * - Local Docker frontend: http://localhost:3000
+ * - Deployed Vercel frontend
+ *
+ * Make sure backend/.env has:
+ * CORS_ORIGINS=http://localhost:5173,http://localhost:3000,https://smart-lead-dashboard-two.vercel.app
+ */
 app.use(
   cors({
-    origin: env.frontendUrl,
+    origin: (origin, callback) => {
+      if (!origin) {
+        callback(null, true);
+        return;
+      }
+
+      if (env.corsOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true
   })
 );
 
 app.use(helmet());
+
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -34,7 +58,8 @@ app.get("/", (_req, res) => {
   res.status(200).json(
     sendSuccessResponse("Smart Leads Dashboard API is running", {
       version: "1.0.0",
-      environment: env.nodeEnv
+      environment: env.nodeEnv,
+      allowedOrigins: env.corsOrigins
     })
   );
 });
