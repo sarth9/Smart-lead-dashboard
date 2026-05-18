@@ -15,7 +15,7 @@ export const DashboardLayout = ({ children }: DashboardLayoutProps) => {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-600">
-              Smart Leads
+              GigFlow Smart Leads
             </p>
             <h1 className="text-xl font-black text-slate-950 sm:text-2xl">
               Lead Management Dashboard
