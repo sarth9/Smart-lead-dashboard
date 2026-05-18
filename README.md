@@ -1,4 +1,4 @@
-# Smart Leads Dashboard
+# GigFlow – Smart Leads Dashboard
 
 A production-ready full-stack Lead Management Dashboard built using the MERN stack with TypeScript, JWT authentication, role-based access control, advanced filtering, backend pagination, CSV export, Docker support, and a clean responsive dashboard UI.
 
