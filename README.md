@@ -66,6 +66,17 @@ Sales User can:
 - Sort by latest or oldest
 - Multiple filters work together
 
+## Live Links
+
+Frontend:
+https://smart-lead-dashboard-two.vercel.app
+
+Backend:
+https://smart-lead-dashboard-dt5b.onrender.com
+
+GitHub Repository:
+https://github.com/sarth9/Smart-lead-dashboard
+
 Example:
 
 ```txt
